@@ -2,6 +2,10 @@
 
 # backdrop-cms-steps
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship-js/backdrop-cms-steps) · [GitHub](https://github.com/webship/backdrop-cms-steps) · [Issues](https://github.com/webship/backdrop-cms-steps/issues) · [Releases](https://github.com/webship/backdrop-cms-steps/releases) · [Docs](https://webship.co/docs/webship-js/2.0.x/backdrop-cms-step-definitions) · [Webship-js](https://webship.co/docs/webship-js/2.0.x)
+<!-- links:end -->
+
 Cucumber step definitions for testing Backdrop CMS sites with
 [webship-js](https://webship.co/docs/webship-js/2.0.x), a BDD browser automation
 harness built on Playwright and Cucumber-js.
@@ -168,8 +172,12 @@ and leaves the site as it found it; what it does not test is listed under
 ## Install
 
 ```bash
-npm install --save-dev @webship-js/backdrop-cms-steps
+npm install --save-dev webship-js @webship-js/backdrop-cms-steps
 ```
+
+Then add its steps to `cucumber.js`, after those of webship-js, as in [From nothing to a green run](#from-nothing-to-a-green-run).
+
+In the [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x) (container-based, DDEV by default), the [`@webship.co/workspace-backdrop-cms`](https://webship.co/docs/webship-workspace/1.0.x/plugins/backdrop-cms) plugin builds a site and wires this pack into its tests: see [its Install section](https://github.com/webship/workspace-backdrop-cms#install).
 
 ## Quick start
 
@@ -220,6 +228,18 @@ npm install --save-dev @webship-js/backdrop-cms-steps
 | `tests/check-examples.js` | Checks every `Example #n:` line and every feature step against the step patterns (`npm run test:examples`). |
 | `tests/check-paths.js` | Checks that a feature or a scenario named on the command line runs alone (`npm run test:paths`). |
 | `.github/scripts/build-ddev-backdrop-cms.sh` | Builds the site with DDEV, the test accounts and the seeded content (`seed-site.php`). |
+
+## Users and roles
+
+The accounts this suite signs in as, each with a real role of Backdrop CMS (the build makes them with its own tools).
+
+| User | Role in Backdrop CMS | What they can do |
+| --- | --- | --- |
+| `admin` | administrator | Everything |
+| `editor` | editor | Creates and edits content |
+| `member` | (authenticated) | Own account only |
+
+Roles as Backdrop CMS documents them: https://docs.backdropcms.org/documentation/users-roles-and-permissions
 
 ## Accounts
 
